@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bharat Pashudhan - Animal Registration</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="form.css">
+  <style>
+    
+  </style>
+  
+</head>
+<body>
+  <header>
+    <!-- Left Section -->
+    <div class="left-section">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/1200px-Emblem_of_India.svg.png" alt="India Logo">
+      <div class="text">
+        <span>पशुपालन और डेयरी विभाग</span>
+        <strong style="font-weight: 600; font-size:small">DEPARTMENT OF ANIMAL HUSBANDRY AND DAIRYING</strong>
+      </div>
+      <img src="https://sdn.signalhire.co/storage/company/12eb/6e3d/e059/da2b/6fe3/9950/8452/76cb.webp" alt="NDDB Logo" height="50">
+      <div style="width:50px; height:60px; font-size:12px; color:rgb(144, 84, 5); font-weight:bolder" class="text"><strong>NATIONAL DAIRY DEVELOPMENT BOARD</strong></div>
+    </div>
+
+    <!-- Center Menu -->
+    <nav>
+      <a href="home.html" class="<%= (activePage === 'home') ? 'active' : '' %>">Home</a>
+      <a href="contactUs.html" class="<%= (activePage === 'about') ? 'active' : '' %>">Contact Us</a>
+      <a href="form.html" class="<%= (activePage === 'register') ? 'active' : '' %>">Register</a>
+    </nav>
+
+    <!-- Right Section -->
+    <div class="right-section">
+      <button class="login-btn"><a style="text-decoration:none; color:white" href="login.html">Login</a></button>
+      <div class="lang-switch">
+        <img src="https://cdn-icons-png.flaticon.com/512/44/44452.png" alt="Lang">
+        English
+      </div>
+    </div>
+  </header>
+  <div class="main-content">
+    <div class="container">
+      <div class="form-title">
+        <img src="bharat_pashudhan_logo.png" alt="Center Logo" style="width:120px;margin-bottom:10px;">
+        <h2>Animal Registration Form</h2>
+      </div>
+      <!-- Progress Steps -->
+      <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+        <div class="progress-step active" data-title="Breed Detection"></div>
+        <div class="progress-step" data-title="Animal Details"></div>
+        <div class="progress-step" data-title="Owner Details"></div>
+      </div>
+      <form id="animalForm">
+        <!-- Step 1: Breed Detection -->
+        <div class="form-step active" id="step-1">
+          <div class="form-group">
+            <label for="animalImage">Upload Animal Image</label>
+            <div class="image-preview" id="imagePreview">
+              <div class="image-preview-placeholder">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Upload an image of your animal</p>
+              </div>
+              <img id="previewImage" src="" alt="Preview">
+            </div>
+            <input type="file" id="animalImage" name="animalImage" accept="image/*" required>
+          </div>
+          <button type="button" class="btn detect-btn" id="detectBreed">
+            <i class="fas fa-search"></i> Detect Breed
+          </button>
+          <div class="detection-loading" id="detectionLoading">
+            <div class="spinner"></div>
+            <p>Analyzing image and detecting breed...</p>
+          </div>
+          <div class="breed-result" id="breedResult">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h3>Breed Detected Successfully!</h3>
+            <p>The breed has been auto-filled below</p>
+          </div>
+          <div class="form-group">
+            <label for="breed">Detected Breed</label>
+            <input type="text" id="breed" name="breed" placeholder="Breed will be auto-detected" readonly>
+          </div>
+          <div class="btn-container">
+            <div></div>
+            <button type="button" class="btn btn-next" id="next-1">Next <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <!-- Step 2: Animal Details -->
+        <div class="form-step" id="step-2">
+          <div class="row">
+            <div class="form-group">
+              <label for="age">Age (Years)</label>
+              <input type="number" id="age" name="age" required>
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="weight">Weight (kg)</label>
+              <input type="number" id="weight" name="weight">
+            </div>
+            <div class="form-group">
+              <label for="color">Color</label>
+              <input type="text" id="color" name="color">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tagId">Unique Tag ID</label>
+            <input type="text" id="tagId" name="tagId" required>
+          </div>
+          <div class="form-group">
+            <label for="vaccinationStatus">Vaccination Status</label>
+            <input type="text" id="vaccinationStatus" name="vaccinationStatus" placeholder="e.g. FMD vaccinated">
+          </div>
+          <div class="form-group">
+            <label for="lastCheckup">Last Checkup Date</label>
+            <input type="date" id="lastCheckup" name="lastCheckup">
+          </div>
+          <div class="form-group">
+            <label for="nutrition">Nutrition Info</label>
+            <textarea id="nutrition" name="nutrition" placeholder="Feeding details"></textarea>
+          </div>
+          <div class="btn-container">
+            <button type="button" class="btn btn-prev" id="prev-2"><i class="fas fa-arrow-left"></i> Previous</button>
+            <button type="button" class="btn btn-next" id="next-2">Next <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <!-- Step 3: Owner Details -->
+        <div class="form-step" id="step-3">
+          <h3 style="color:#003057;">Owner Details</h3>
+          <div class="form-group">
+            <label for="ownerName">Owner Name</label>
+            <input type="text" id="ownerName" name="ownerName" required>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label for="ownerPhone">Owner Phone</label>
+              <input type="tel" id="ownerPhone" name="ownerPhone" required>
+            </div>
+            <div class="form-group">
+              <label for="location">Village / District</label>
+              <input type="text" id="location" name="location">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="flwId">FLW ID / Aadhaar</label>
+            <input type="text" id="flwId" name="flwId" required>
+          </div>
+          <div class="btn-container">
+            <button type="button" class="btn btn-prev" id="prev-3"><i class="fas fa-arrow-left"></i> Previous</button>
+            <button type="submit" class="btn btn-submit"><i class="fas fa-paper-plane"></i> Register Animal</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-container">
+      <!-- Left -->
+      <div class="footer-left">
+        <img style="clip-path: circle(40% at 50% 50%);" src="images/BHARAT-PASHUDHAN.jpg" alt="Bharat Pashudhan Logo">
+      </div>
+
+      <!-- Center -->
+      <div class="footer-center">
+        <h3>Contact Us</h3>
+        <p>Project[dot]office[at]ndlm[dot]co[dot]in</p>
+      </div>
+
+      <!-- Right -->
+      <div class="footer-right">
+        <h3>Social Links</h3>
+        <div class="social-icons">
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Info -->
+    <div class="version-info">
+      Version No. 1.29<br>
+      Version Date 05-08-2025
+    </div>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Elements
+      const formSteps = document.querySelectorAll('.form-step');
+      const progressSteps = document.querySelectorAll('.progress-step');
+      const progressBar = document.getElementById('progress');
+      const nextBtns = document.querySelectorAll('.btn-next');
+      const prevBtns = document.querySelectorAll('.btn-prev');
+      const detectBtn = document.getElementById('detectBreed');
+      const detectionLoading = document.getElementById('detectionLoading');
+      const breedResult = document.getElementById('breedResult');
+      const breedInput = document.getElementById('breed');
+      const imageInput = document.getElementById('animalImage');
+      const previewImage = document.getElementById('previewImage');
+      const form = document.getElementById('animalForm');
+      // Common animal breeds for simulation
+      const animalBreeds = [
+        "Sahiwal", "Gir", "Red Sindhi", "Tharparkar", "Kankrej", 
+        "Ongole", "Hariana", "Deoni", "Kangayam", "Amritmahal"
+      ];
+      let currentStep = 0;
+      function updateSteps() {
+        formSteps.forEach((step, idx) => {
+          step.classList.toggle('active', idx === currentStep);
+        });
+        progressSteps.forEach((step, idx) => {
+          step.classList.toggle('active', idx === currentStep);
+          step.classList.toggle('completed', idx < currentStep);
+        });
+        progressBar.style.width = `${(currentStep / (formSteps.length - 1)) * 100}%`;
+      }
+      nextBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          let isValid = true;
+          const currentInputs = formSteps[currentStep].querySelectorAll('input[required], select[required]');
+          currentInputs.forEach(input => {
+            if (!input.value.trim()) {
+              isValid = false;
+              input.style.borderColor = 'red';
+            } else {
+              input.style.borderColor = '#e3e8ee';
+            }
+          });
+          if (isValid) {
+            currentStep++;
+            updateSteps();
+          }
+        });
+      });
+      prevBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentStep--;
+          updateSteps();
+        });
+      });
+      imageInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.addEventListener('load', function() {
+            previewImage.src = reader.result;
+            previewImage.style.display = 'block';
+            document.querySelector('.image-preview-placeholder').style.display = 'none';
+          });
+          reader.readAsDataURL(file);
+        }
+      });
+      detectBtn.addEventListener('click', function() {
+        if (!imageInput.files.length) {
+          alert('Please upload an image first');
+          return;
+        }
+        detectionLoading.style.display = 'block';
+        breedResult.style.display = 'none';
+        setTimeout(() => {
+          detectionLoading.style.display = 'none';
+          breedResult.style.display = 'block';
+          const randomBreed = animalBreeds[Math.floor(Math.random() * animalBreeds.length)];
+          breedInput.value = randomBreed;
+        }, 2500);
+      });
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Form submitted successfully!');
+        form.reset();
+        currentStep = 0;
+        updateSteps();
+        previewImage.style.display = 'none';
+        document.querySelector('.image-preview-placeholder').style.display = 'block';
+        breedResult.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
